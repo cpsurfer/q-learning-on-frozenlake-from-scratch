@@ -15,8 +15,19 @@ def init_q_table(num_states, num_actions):
     return np.zeros((num_states,num_actions), dtype=np.float64)
     pass
 
-# Step 2 - max_q_value (not yet solved)
-# TODO: implement
+# Step 2 - max_q_value
+import numpy as np
+
+def max_q_value(q_table, state):
+    """Return the maximum Q value across all actions for the given state."""
+    # TODO: index the row for `state` and return its maximum value
+    max=-np.inf
+    for j in range(len(q_table[state])):
+        if q_table[state][j]>max:
+            max=q_table[state][j]
+    
+    return max
+    pass
 
 # Step 3 - greedy_action (not yet solved)
 # TODO: implement
