@@ -139,8 +139,13 @@ def train_q_learning(env, num_episodes, alpha=0.8, gamma=0.95, epsilon_start=1.0
     return q_table,returns
     pass
 
-# Step 14 - extract_greedy_policy (not yet solved)
-# TODO: implement
+# Step 14 - extract_greedy_policy
+import numpy as np
+def extract_greedy_policy(q_table):
+    best_actions = np.empty(len(q_table), dtype=np.int64)
+    for state in range(len(q_table)):
+        best_actions[state] = np.argmax(q_table[state])
+    return best_actions
 
 # Step 15 - run_greedy_episode (not yet solved)
 # TODO: implement
