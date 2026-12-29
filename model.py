@@ -147,8 +147,20 @@ def extract_greedy_policy(q_table):
         best_actions[state] = np.argmax(q_table[state])
     return best_actions
 
-# Step 15 - run_greedy_episode (not yet solved)
-# TODO: implement
+# Step 15 - run_greedy_episode
+def run_greedy_episode(env, policy, seed=None, max_steps=200):
+    """Run one greedy episode and return True if the goal was reached."""
+    state, _ = env.reset(seed=seed)
+    success = False
+
+    for _ in range(max_steps):
+        action = int(policy[state])
+        state, reward, terminated, truncated, _ = env.step(action)
+        if terminated or truncated:
+            success = reward > 0
+            break
+
+    return bool(success)
 
 # Step 16 - evaluate_success_rate (not yet solved)
 # TODO: implement
