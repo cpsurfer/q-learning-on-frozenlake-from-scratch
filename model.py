@@ -91,8 +91,12 @@ def td_error(target, q_table, state, action):
     return target-q_table[state][action]
     pass
 
-# Step 10 - q_learning_update (not yet solved)
-# TODO: implement
+# Step 10 - q_learning_update
+def q_learning_update(q_table, state, action, reward, next_state, done, alpha, gamma):
+    # TODO: apply Q(s,a) += alpha * (target - Q(s,a)) in place and return the new Q value
+    q_table[state,action]+=alpha*(td_target(reward,gamma,q_table,next_state,done)-q_table[state,action])
+    return q_table[state,action]
+    pass
 
 # Step 11 - interaction_step (not yet solved)
 # TODO: implement
